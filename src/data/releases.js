@@ -1,6 +1,18 @@
 // Shared catalogue for the homepage, release listing, and listening gallery.
 export const releases = [
   {
+    "id": "GM020",
+    "title": "All The Things",
+    "artist": "Chica",
+    "date": "2026",
+    "releaseDate": "2026-10-23",
+    "description": "All The Things by Chica on Groove Motive Records™.",
+    "cover": "/releases/GM020-cover.jpg",
+    "previewUrl": "/releases/GM020-preview.mp3",
+    "spotify": "https://open.spotify.com/album/6vgtkKowOM2f0aX8hrtLo3",
+    "buyUrl": "https://www.beatport.com/release/all-the-things/7584196"
+  },
+  {
     "id": "GM018",
     "title": "Uniq",
     "artist": "Luke Andy",
@@ -204,7 +216,7 @@ export const releases = [
     "buyUrl": "https://www.beatport.com/track/my-side/20167500",
     "previewUrl": "https://5ndhpj66kbzege6f.public.blob.vercel-storage.com/releases/2026-09-21/GM001/previewUrl-MSL4euiVVFSjyD6zGJgzjnsHEeiy7g.mp3"
   }
-].filter(release => release.buyUrl && release.spotify && release.appleMusic);
+].filter(release => release.buyUrl && release.spotify);
 
 // Keep the homepage feature aligned with the newest published catalogue release.
 export const latestRelease = releases[0];
