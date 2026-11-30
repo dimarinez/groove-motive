@@ -8,6 +8,7 @@ export default function UI() {
         Selected release
       </div>
       <div id="album-title"></div>
+      <div id="gallery-store-links" aria-label="Music platforms"></div>
       <div className="instructions" aria-label="Release controls">
         {isMobile ? (
           <>

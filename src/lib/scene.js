@@ -1,4 +1,5 @@
 import { releases } from '../data/releases.js';
+import { releaseLinks } from './releaseLinks.js';
 import * as THREE from "three";
 import { PointerLockControls } from "three/addons/controls/PointerLockControls.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
@@ -12,6 +13,7 @@ const albums = releases.map(release => ({
   cover: release.cover,
   previewUrl: release.previewUrl,
   buyUrl: release.buyUrl || '',
+  storeLinks: releaseLinks(release),
 }));
 
 let scene, camera, renderer, controls;
@@ -2416,6 +2418,11 @@ function stopPreview() {
 }
 
 function onKeyDown(event) {
+  const storeIndex = ['Digit1', 'Digit2', 'Digit3'].indexOf(event.code);
+  if (!event.repeat && storeIndex >= 0 && currentAlbum?.storeLinks?.[storeIndex]) {
+    window.open(currentAlbum.storeLinks[storeIndex].url, '_blank', 'noopener,noreferrer');
+    return;
+  }
   switch (event.code) {
     case "ArrowDown":
     case "KeyS":
@@ -2759,7 +2766,19 @@ function animate() {
       if (!albumTitle) albumTitle = document.getElementById("album-title");
       
       if (ui && albumTitle) {
-        albumTitle.textContent = currentAlbum.title;
+        albumTitle.textContent = `${currentAlbum.trackName} — ${currentAlbum.title}`;
+        const storeLinks = document.getElementById('gallery-store-links');
+        if (storeLinks) {
+          storeLinks.replaceChildren(...(currentAlbum.storeLinks || []).map((link, index) => {
+            const anchor = document.createElement('a');
+            anchor.href = link.url;
+            anchor.target = '_blank';
+            anchor.rel = 'noopener noreferrer';
+            anchor.textContent = `${index + 1} · ${link.direct ? '' : 'Search '}${link.name} ↗`;
+            anchor.addEventListener('click', event => event.stopPropagation());
+            return anchor;
+          }));
+        }
         if (ui.style.display !== "block") {
           ui.style.display = "block";
           

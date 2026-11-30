@@ -2888,3 +2888,18 @@ body.gallery-entered canvas {
 .footer-records { display: block; margin-top: 0.8em; font-size: 0.19em; letter-spacing: 0.18em; line-height: 1; text-transform: uppercase; }
 .nav-dark-bg .nav-records { color: #fff; }
 .nav-light-bg .nav-records { color: #1a1a1a; }
+
+.release-store-searches, #gallery-store-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin: 1rem 0;
+}
+.release-store-searches a, #gallery-store-links a {
+  color: inherit;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  text-underline-offset: 0.2em;
+  padding: 0.5rem 0;
+}
+#gallery-store-links a { min-height: 24px; }

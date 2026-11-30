@@ -1,4 +1,5 @@
 import { releases } from '../../data/releases.js';
+import { releaseLinks } from '../../lib/releaseLinks.js';
 import { useEffect } from 'react';
 import { gsap } from 'gsap';
 import Footer from '../Footer';
@@ -68,6 +69,11 @@ export default function ReleasesPage() {
                   <h3 className="release-title">{release.title}</h3>
                   <p className="release-artist">{release.artist}</p>
                   <p className="release-description">{release.title} by {release.artist} on Groove Motive Records™.</p>
+                  <div className="release-store-searches">
+                    {releaseLinks(release).filter(link => !link.direct).map(link => (
+                      <a key={link.name} href={link.url} target="_blank" rel="noopener noreferrer" onClick={e => e.stopPropagation()}>Search on {link.name} ↗</a>
+                    ))}
+                  </div>
                   
                   <div className="release-links">
                     {!release.buyUrl && release.previewUrl && (

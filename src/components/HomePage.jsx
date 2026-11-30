@@ -1,4 +1,5 @@
 import { latestRelease } from '../data/releases.js';
+import { releaseLinks } from '../lib/releaseLinks.js';
 import { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -192,6 +193,11 @@ export default function HomePage({ onEnterListeningRoom }) {
                 <p className="latest-release-label">Groove Motive Records™ / {latestRelease.id} / New release</p>
                 <h3 className="release-title">{latestRelease.title}</h3>
                 <p className="latest-release-artist">{latestRelease.artist}</p>
+                <div className="release-store-searches">
+                  {releaseLinks(latestRelease).filter(link => link.name !== 'Beatport' || !link.direct).map(link => (
+                    <a key={link.name} href={link.url} target="_blank" rel="noopener noreferrer">{link.direct ? 'Listen on' : 'Search on'} {link.name} ↗</a>
+                  ))}
+                </div>
                 {!latestRelease.buyUrl && latestRelease.previewUrl && (
                   <audio controls preload="none" src={latestRelease.previewUrl} aria-label={`Preview ${latestRelease.title}`} style={{ width: '100%', marginTop: '1.5rem' }} />
                 )}
