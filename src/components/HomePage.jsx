@@ -194,13 +194,10 @@ export default function HomePage({ onEnterListeningRoom }) {
                 <h3 className="release-title">{latestRelease.title}</h3>
                 <p className="latest-release-artist">{latestRelease.artist}</p>
                 <div className="release-store-searches">
-                  {releaseLinks(latestRelease).filter(link => link.name !== 'Beatport' || !link.direct).map(link => (
-                    <a key={link.name} href={link.url} target="_blank" rel="noopener noreferrer">{link.direct ? 'Listen on' : 'Search on'} {link.name} ↗</a>
+                  {releaseLinks(latestRelease).filter(link => link.name !== 'Beatport').map(link => (
+                    <a key={link.name} href={link.url} target="_blank" rel="noopener noreferrer">Listen on {link.name} ↗</a>
                   ))}
                 </div>
-                {!latestRelease.buyUrl && latestRelease.previewUrl && (
-                  <audio controls preload="none" src={latestRelease.previewUrl} aria-label={`Preview ${latestRelease.title}`} style={{ width: '100%', marginTop: '1.5rem' }} />
-                )}
                 {latestRelease.buyUrl && (
                   <a href={latestRelease.buyUrl} target="_blank" rel="noopener noreferrer" className="platform-logo beatport">
                     <span>View on Beatport</span><span aria-hidden="true">↗</span>

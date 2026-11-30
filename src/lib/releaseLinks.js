@@ -1,9 +1,8 @@
-// Unverified destinations stay explicit searches rather than guessed release URLs.
+// Only verified direct destinations are exposed on the site.
 export function releaseLinks(release) {
-  const query = encodeURIComponent(`${release.artist} ${release.title}`);
   return [
-    { name: 'Beatport', url: release.buyUrl || `https://www.beatport.com/search?q=${query}`, direct: Boolean(release.buyUrl) },
-    { name: 'Spotify', url: release.spotify || `https://open.spotify.com/search/${query}`, direct: Boolean(release.spotify) },
-    { name: 'Apple Music', url: release.appleMusic || `https://music.apple.com/us/search?term=${query}`, direct: Boolean(release.appleMusic) },
-  ];
+    { name: 'Beatport', url: release.buyUrl, direct: true },
+    { name: 'Spotify', url: release.spotify, direct: true },
+    { name: 'Apple Music', url: release.appleMusic, direct: true },
+  ].filter(link => link.url);
 }
