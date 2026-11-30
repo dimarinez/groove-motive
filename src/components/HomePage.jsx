@@ -189,9 +189,12 @@ export default function HomePage({ onEnterListeningRoom }) {
               </div>
 
               <div className="release-platforms">
-                <p className="latest-release-label">Groove Motive Records / {latestRelease.id} / New release</p>
+                <p className="latest-release-label">Groove Motive Records™ / {latestRelease.id} / New release</p>
                 <h3 className="release-title">{latestRelease.title}</h3>
                 <p className="latest-release-artist">{latestRelease.artist}</p>
+                {!latestRelease.buyUrl && latestRelease.previewUrl && (
+                  <audio controls preload="none" src={latestRelease.previewUrl} aria-label={`Preview ${latestRelease.title}`} style={{ width: '100%', marginTop: '1.5rem' }} />
+                )}
                 {latestRelease.buyUrl && (
                   <a href={latestRelease.buyUrl} target="_blank" rel="noopener noreferrer" className="platform-logo beatport">
                     <span>View on Beatport</span><span aria-hidden="true">↗</span>

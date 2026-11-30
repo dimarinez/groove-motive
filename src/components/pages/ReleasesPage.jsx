@@ -70,6 +70,9 @@ export default function ReleasesPage() {
                   <p className="release-description">{release.title} by {release.artist} on Groove Motive Records™.</p>
                   
                   <div className="release-links">
+                    {!release.buyUrl && release.previewUrl && (
+                      <audio controls preload="none" src={release.previewUrl} aria-label={`Preview ${release.title}`} onClick={(e) => e.stopPropagation()} style={{ width: '100%' }} />
+                    )}
                     {release.buyUrl && (
                       <a 
                         href={release.buyUrl} 
